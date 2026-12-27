@@ -1,0 +1,1 @@
+{"name":"kerikko-waitlist","private":true,"type":"module","scripts":{"dev":"node server.js"},"dependencies":{"@vercel/blob":"^2.0.0"},"engines":{"node":">=22"}}

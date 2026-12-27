@@ -1,0 +1,10 @@
+node_modules
+data
+.env*
+.vercel
+kerikko-waitlist.csv
+shots
+*.png
+make_page.py
+export.js
+server.js

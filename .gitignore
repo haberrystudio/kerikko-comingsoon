@@ -1,0 +1,7 @@
+node_modules
+data
+.env*
+.vercel
+kerikko-waitlist.csv
+shots
+__pycache__
