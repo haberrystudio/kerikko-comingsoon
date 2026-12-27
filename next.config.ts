@@ -9,25 +9,6 @@ const nextConfig: NextConfig = {
   images: { unoptimized: true },
   // English and Malayalam have their own root layouts, so the 404 page needs its own file.
   experimental: { globalNotFound: true, agentUpgrade: false },
-  async redirects() {
-    return [
-      {
-        source: '/:path*',
-        has: [
-          { type: 'host', value: 'kerikko.com' },
-          { type: 'header', key: 'x-forwarded-proto', value: 'http' },
-        ],
-        destination: 'https://kerikko.com/:path*',
-        permanent: true,
-      },
-      {
-        source: '/:path*',
-        has: [{ type: 'host', value: 'www.kerikko.com' }],
-        destination: 'https://kerikko.com/:path*',
-        permanent: true,
-      },
-    ];
-  },
   async headers() {
     return [
       {
