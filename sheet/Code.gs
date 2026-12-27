@@ -22,14 +22,14 @@ function doPost(e) {
   try {
     var d = JSON.parse(e.postData.contents);
     var contact = text(d.contact, 254);
-    if (!/^(\+91[6-9]\d{9}|[^\s@]+@[^\s@]+\.[^\s@]+)$/.test(contact) || !ROLES[d.role]) return reply({ok: false, error: 'data'});
+    if (!/^(\+91[6-9]\d{9}|[\p{L}\p{N}_][^\s@]*@[^\s@]+\.[^\s@]+)$/u.test(contact) || !ROLES[d.role]) return reply({ok: false, error: 'data'});
     lock.waitLock(10000);
     var tab = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(TAB), last = tab.getLastRow();
     var now = Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyy-MM-dd HH:mm:ss');
     var seen = last < 2 ? -1 : tab.getRange(2, 2, last - 1, 1).getDisplayValues().map(function (r) { return r[0]; }).indexOf(contact);
     var row = seen < 0 ? last + 1 : seen + 2, joined = seen < 0 ? now : tab.getRange(row, 1).getDisplayValue();
-    // Plain-text cells, so nothing a visitor types can run as a formula.
-    tab.getRange(row, 1, 1, HEAD.length).setNumberFormat('@').setValues([[joined, contact, ROLES[d.role], text(d.from, 120), text(d.to, 120), d.lang === 'ml' ? 'Malayalam' : 'English', now]]);
+    // Google runs any text starting with = as a formula, even in plain-text cells, so place() removes it.
+    tab.getRange(row, 1, 1, HEAD.length).setNumberFormat('@').setValues([[joined, contact, ROLES[d.role], place(d.from), place(d.to), d.lang === 'ml' ? 'Malayalam' : 'English', now]]);
     SpreadsheetApp.flush();
     return reply({ok: true});
   } catch (err) {
@@ -41,4 +41,5 @@ function doPost(e) {
 }
 
 function text(v, max) { return String(v == null ? '' : v).trim().slice(0, max); }
+function place(v) { return text(v, 200).replace(/^[\s\u200b-\u200f\u2060\ufeff'=+\-@＝＋－＠]+/, '').slice(0, 120); }
 function reply(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
