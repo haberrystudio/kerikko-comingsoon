@@ -1,1 +1,30 @@
-{"name":"kerikko-waitlist","private":true,"type":"module","scripts":{"dev":"node server.js"},"dependencies":{"@vercel/blob":"^2.0.0"},"engines":{"node":">=22"}}
+{
+  "name": "kerikko-web",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 4180",
+    "build": "next build",
+    "start": "next start -p 4180",
+    "lint": "eslint .",
+    "export": "node scripts/export.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@vercel/blob": "^3.0.1",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "typescript": "^5.9.3"
+  }
+}

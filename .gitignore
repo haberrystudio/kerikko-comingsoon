@@ -1,7 +1,9 @@
 node_modules
+.next
+next-env.d.ts
+*.tsbuildinfo
 data
 .env*
 .vercel
 kerikko-waitlist.csv
 shots
-__pycache__

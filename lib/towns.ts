@@ -1,3 +1,8 @@
+import type { Lang } from './i18n';
+
+export type Place = { name: string; area: string; value: string };
+export type Town = Place & { key: string };
+
 // Built-in towns: English|Malayalam|State|other names. Shown instantly, and whenever the map search is unavailable.
 const TOWNS = `Thiruvananthapuram|തിരുവനന്തപുരം|Kerala|Trivandrum
 Kollam|കൊല്ലം|Kerala|Quilon
@@ -90,8 +95,22 @@ Aizawl|ഐസോൾ|Mizoram
 Kohima|കൊഹിമ|Nagaland
 Itanagar|ഇറ്റാനഗർ|Arunachal Pradesh
 Agartala|അഗർത്തല|Tripura
-Port Blair|പോർട്ട് ബ്ലെയർ|Andaman and Nicobar Islands|Sri Vijaya Puram`.split('\n').map((l) => { const [en, ml, state, more = ''] = l.split('|'); return {en, ml, state, keys: [en, ml, ...more.split(',')].filter(Boolean).map((k) => k.toLowerCase())}; });
-function towns(q, lang) {
-  q = q.trim().toLowerCase(); if (!q) return [];
-  return TOWNS.filter((t) => t.keys.some((k) => k.startsWith(q))).slice(0, 4).map((t) => lang === 'ml' ? {name: t.ml, area: t.en === t.state ? 'India' : t.en + ', ' + t.state, value: t.ml, key: t.en} : {name: t.en, area: t.en === t.state ? 'India' : t.state, value: t.en === t.state ? t.en : t.en + ', ' + t.state, key: t.en});
+Port Blair|പോർട്ട് ബ്ലെയർ|Andaman and Nicobar Islands|Sri Vijaya Puram`
+  .split('\n')
+  .map((line) => {
+    const [en, ml, state, more = ''] = line.split('|');
+    const keys = [en, ml, ...more.split(',')].filter(Boolean).map((key) => key.toLowerCase());
+    return { en, ml, state, keys };
+  });
+
+export function findTowns(text: string, lang: Lang): Town[] {
+  const query = text.trim().toLowerCase();
+  if (!query) return [];
+  return TOWNS.filter((town) => town.keys.some((key) => key.startsWith(query)))
+    .slice(0, 4)
+    .map(({ en, ml, state }) => {
+      const sameAsState = en === state;
+      if (lang === 'ml') return { name: ml, area: sameAsState ? 'India' : `${en}, ${state}`, value: ml, key: en };
+      return { name: en, area: sameAsState ? 'India' : state, value: sameAsState ? en : `${en}, ${state}`, key: en };
+    });
 }
