@@ -3,6 +3,9 @@ import { pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata('home', 'en');
 
+// Counts the waitlist again at most every 10 minutes, for the graph.
+export const revalidate = 600;
+
 export default function Page() {
   return <HomePage lang="en" />;
 }

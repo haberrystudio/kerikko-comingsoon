@@ -5,6 +5,7 @@ import { regions } from '@/content/india';
 import { districts } from '@/content/kerala';
 import { pathFor, type Lang } from '@/lib/i18n';
 import { Chips } from './Chips';
+import { DemandGraph } from './DemandGraph';
 import { Footer } from './Footer';
 import { Header } from './Header';
 import { PaperTitle } from './PaperTitle';
@@ -79,6 +80,7 @@ export function HomePage({ lang }: { lang: Lang }) {
             </div>
             <div className="roadline" />
           </section>
+          <DemandGraph lang={lang} />
           <section className="how">
             <div className="wrap">
               <h2>{text.how.title}</h2>
