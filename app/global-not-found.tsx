@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
+import { GoogleTag } from '@/components/GoogleTag';
 import { Header } from '@/components/Header';
 import { PaperTitle } from '@/components/PaperTitle';
 import './globals.css';
@@ -49,6 +50,7 @@ export default function NotFound() {
             </div>
           </main>
         </div>
+        <GoogleTag />
       </body>
     </html>
   );
