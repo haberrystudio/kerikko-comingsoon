@@ -1,6 +1,6 @@
-// Local preview: node server.js  (signups go to ./data)
+// Local preview: node server.js  (sign-ups go to ./data, or to the Google Sheet when .env.local has SHEET_URL=...)
 import http from 'node:http'; import {readFile} from 'node:fs/promises'; import path from 'node:path'; import {fileURLToPath} from 'node:url';
-const D = path.dirname(fileURLToPath(import.meta.url)), PUB = path.join(D, 'public'); process.env.KERIKKO_LOCAL_DIR ??= path.join(D, 'data');
+const D = path.dirname(fileURLToPath(import.meta.url)), PUB = path.join(D, 'public'); try { process.loadEnvFile(path.join(D, '.env.local')); } catch {} process.env.KERIKKO_LOCAL_DIR ??= path.join(D, 'data');
 const {POST} = await import('./api/waitlist.js'), {GET} = await import('./api/places.js'), T = {'.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.woff2': 'font/woff2', '.jpg': 'image/jpeg'};
 http.createServer(async (q, r) => {
   const p = decodeURIComponent(q.url.split('?')[0]);

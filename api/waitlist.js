@@ -7,6 +7,6 @@ export async function POST(request) {
   let body; try { body = JSON.parse(raw); } catch { return json(400, {error: 'json'}); }
   if (body?.website) return json(200, {ok: true});            // hidden field only bots fill in
   const {error, value} = check(body); if (error) return json(422, {error});
-  try { await save(value); } catch (e) { console.error('waitlist save failed:', e?.name); return json(503, {error: 'save'}); }
+  try { await save(value); } catch (e) { console.error('waitlist save failed:', e?.message); return json(503, {error: 'save'}); }
   return json(200, {ok: true});
 }
