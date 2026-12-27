@@ -9,7 +9,7 @@ export function Footer({ lang, children }: { lang: Lang; children?: React.ReactN
     <footer>
       <div className="wrap">
         <div>
-          <Image src="/img/logo-light.svg" alt="Kerikko" width={945} height={256} />
+          <Image src="/img/logo-light.svg" alt="Kerikko carpooling and ride sharing" width={945} height={256} />
           <a className="ig" href={INSTAGRAM} rel="noopener">
             Instagram: @kerikko.app
           </a>

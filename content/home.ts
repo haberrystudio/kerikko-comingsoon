@@ -1,12 +1,12 @@
 import type { Lang } from '@/lib/i18n';
 
 const en = {
-  title: 'Kerikko: Ride Sharing App for Kerala and India',
+  title: 'Kerikko: Carpooling & Ride Sharing App for Kerala and India',
   description:
-    'Kerikko is a ride sharing and carpooling app for Kerala and all of India. Share a seat, split the cost, in any vehicle. Launching soon: join the waitlist.',
+    'Kerikko is a carpooling and ride sharing app for Kerala and India. Share empty seats, split travel costs, and ride together in any vehicle. Join the Kerikko waitlist.',
   skip: 'Skip to the waitlist form',
   headline: ["There's a seat.", 'Coming along?'],
-  lead: 'Kerikko is a ride sharing app for Kerala and all of India. Travel with people going your way, share the cost, in any vehicle.',
+  lead: 'Kerikko is a carpooling and ride sharing app for Kerala and all of India. Travel with people going your way, split the cost, in any vehicle.',
   ticket: {
     title: 'Waitlist ticket',
     comingSoon: 'Coming soon',
@@ -32,44 +32,44 @@ const en = {
     placeCount: '{n} suggestions',
     noScript: 'This form needs JavaScript. You can also message us on Instagram, @kerikko.app.',
   },
-  anyVehicle: 'Any vehicle, same vibe',
+  anyVehicle: 'Any vehicle, Kerikko vibe',
   how: {
-    title: 'How a ride will work',
+    title: 'How Kerikko carpooling works',
     steps: [
       {
         image: 'wait',
-        alt: 'Someone waiting alone at a bus stop',
+        alt: 'Passenger waiting at a bus stop before booking a Kerikko carpool',
         title: 'Find your way',
-        text: 'Search where you are going and see who is already driving there.',
+        text: 'Search where you are going and see who is already driving there on Kerikko.',
       },
       {
         image: 'ride',
-        alt: 'Four people sharing a car',
+        alt: 'Four people carpooling together in a Kerikko shared ride',
         title: 'Hop in',
         text: 'Book an empty seat in a car, auto, van or on a bike.',
       },
       {
         image: 'friends',
-        alt: 'Friends meeting beside a car',
+        alt: 'Friends meeting beside a car after sharing a Kerikko ride',
         title: 'Split the cost',
         text: 'Share the fare and arrive with company.',
       },
     ],
   },
   areas: {
-    title: 'From Kerala to Kashmir',
-    text: 'Kerikko is being made for trips between towns and cities all over India. Find your place.',
-    kerala: 'Kerala, district by district',
-    india: 'India, state by state',
+    title: 'Kerikko from Kerala to Kashmir',
+    text: 'Kerikko carpooling is being made for trips between towns and cities all over India. Find your place.',
+    kerala: 'Kerikko Kerala, district by district',
+    india: 'Kerikko India, state by state',
   },
   faq: {
-    title: 'Good to know',
-    more: 'How ride sharing works',
+    title: 'Kerikko carpooling FAQ',
+    more: 'How Kerikko carpooling works',
     questions: [
       {
         question: 'What is Kerikko?',
         answer:
-          'Kerikko is a ride sharing app being made for Kerala and all of India. It connects people who have empty seats in their vehicle with people going the same way, so they can share the ride and its cost.',
+          'Kerikko is a carpooling and ride sharing app being made for Kerala and all of India. It connects people who have empty seats in their vehicle with people going the same way, so they can share the ride and split the cost.',
       },
       {
         question: 'When does Kerikko launch?',
@@ -95,18 +95,20 @@ const en = {
       },
     ],
   },
-  autoAlt: 'An auto-rickshaw with passengers inside',
+  autoAlt: 'Kerikko carpooling auto-rickshaw with passengers inside',
+  girlAlt: 'Passenger waiting for a Kerikko shared ride',
+  bikeAlt: 'Rider on a motorcycle for Kerikko ride sharing',
 };
 
 export type HomeText = typeof en;
 
 const ml: HomeText = {
-  title: 'Kerikko: കേരളത്തിനും ഇന്ത്യയ്ക്കുമായി Ride Sharing App',
+  title: 'Kerikko: കേരളത്തിനും ഇന്ത്യയ്ക്കുമായി Carpooling & Ride Sharing App',
   description:
-    'കേരളത്തിനും ഇന്ത്യ മുഴുവനുമായി ഒരു Ride Sharing App. ഒരേ വഴിക്ക് പോകുന്നവരോടൊപ്പം സീറ്റും ചെലവും പങ്കിടാം, ഏത് വണ്ടിയിലും. വെയ്റ്റ്\u200cലിസ്റ്റിൽ ചേരൂ.',
+    'കേരളത്തിനും ഇന്ത്യ മുഴുവനുമായി Kerikko Carpooling & Ride Sharing App. ഒരേ വഴിക്ക് പോകുന്നവരോടൊപ്പം സീറ്റും ചെലവും പങ്കിടാം, ഏത് വണ്ടിയിലും. വെയ്റ്റ്\u200cലിസ്റ്റിൽ ചേരൂ.',
   skip: 'വെയ്റ്റ്\u200cലിസ്റ്റ് ഫോമിലേക്ക്',
   headline: ['ഒരു സീറ്റുണ്ട്,', 'പോരുന്നോ?'],
-  lead: 'കേരളത്തിനും ഇന്ത്യ മുഴുവനുമായി ഒരു Ride Sharing App. ഒരേ വഴിക്ക് പോകുന്നവരോടൊപ്പം സീറ്റും ചെലവും പങ്കിടാം, ഏത് വണ്ടിയിലും.',
+  lead: 'കേരളത്തിനും ഇന്ത്യ മുഴുവനുമായി ഒരു Kerikko Carpooling & Ride Sharing App. ഒരേ വഴിക്ക് പോകുന്നവരോടൊപ്പം സീറ്റും ചെലവും പങ്കിടാം, ഏത് വണ്ടിയിലും.',
   ticket: {
     title: 'വെയ്റ്റ്\u200cലിസ്റ്റ് ടിക്കറ്റ്',
     comingSoon: 'ഉടൻ വരുന്നു',
@@ -132,44 +134,44 @@ const ml: HomeText = {
     placeCount: '{n} നിർദ്ദേശങ്ങൾ',
     noScript: 'ഈ ഫോമിന് JavaScript വേണം. Instagram-ൽ @kerikko.app എന്ന അക്കൗണ്ടിലേക്ക് സന്ദേശം അയച്ചും ചേരാം.',
   },
-  anyVehicle: 'ഏത് വണ്ടിയും, ഒരേ വൈബ്!',
+  anyVehicle: 'ഏത് വണ്ടിയും, Kerikko വൈബ്!',
   how: {
-    title: 'യാത്ര ഇങ്ങനെയാകും',
+    title: 'Kerikko യാത്ര ഇങ്ങനെയാകും',
     steps: [
       {
         image: 'wait',
-        alt: 'ബസ് സ്റ്റോപ്പിൽ ഒറ്റയ്ക്ക് കാത്തുനിൽക്കുന്ന ഒരാൾ',
+        alt: 'Kerikko യാത്രയ്ക്കായി ബസ് സ്റ്റോപ്പിൽ കാത്തുനിൽക്കുന്ന ഒരാൾ',
         title: 'വഴി കണ്ടെത്തൂ',
-        text: 'പോകേണ്ട സ്ഥലം തിരയൂ. അവിടേക്ക് ആരൊക്കെ പോകുന്നുണ്ടെന്ന് കാണൂ.',
+        text: 'പോകേണ്ട സ്ഥലം തിരയൂ. Kerikko-യിൽ അവിടേക്ക് ആരൊക്കെ പോകുന്നുണ്ടെന്ന് കാണൂ.',
       },
       {
         image: 'ride',
-        alt: 'ഒരു കാറിൽ ഒരുമിച്ച് യാത്ര ചെയ്യുന്ന നാലുപേർ',
+        alt: 'Kerikko carpooling വഴി കാറിൽ ഒരുമിച്ച് യാത്ര ചെയ്യുന്ന നാലുപേർ',
         title: 'കയറിക്കോ',
         text: 'കാറിലോ ഓട്ടോയിലോ വാനിലോ ബൈക്കിലോ ഒഴിവുള്ള സീറ്റ് ബുക്ക് ചെയ്യൂ.',
       },
       {
         image: 'friends',
-        alt: 'കാറിനരികിൽ കണ്ടുമുട്ടുന്ന കൂട്ടുകാർ',
+        alt: 'Kerikko യാത്രയ്ക്ക് ശേഷം കാറിനരികിൽ കണ്ടുമുട്ടുന്ന കൂട്ടുകാർ',
         title: 'ചെലവ് പങ്കിടൂ',
         text: 'യാത്രാചെലവ് പങ്കിട്ട് കൂട്ടായി എത്തൂ.',
       },
     ],
   },
   areas: {
-    title: 'കേരളം മുതൽ കശ്മീർ വരെ',
-    text: 'ഇന്ത്യയിലെങ്ങുമുള്ള പട്ടണങ്ങൾക്കും നഗരങ്ങൾക്കും ഇടയിലെ യാത്രകൾക്കായാണ് Kerikko ഒരുങ്ങുന്നത്. നിങ്ങളുടെ സ്ഥലം കണ്ടെത്തൂ.',
-    kerala: 'കേരളം, ജില്ല തിരിച്ച്',
-    india: 'ഇന്ത്യ, സംസ്ഥാനം തിരിച്ച്',
+    title: 'Kerikko കേരളം മുതൽ കശ്മീർ വരെ',
+    text: 'ഇന്ത്യയിലെങ്ങുമുള്ള പട്ടണങ്ങൾക്കും നഗരങ്ങൾക്കും ഇടയിലെ carpooling യാത്രകൾക്കായാണ് Kerikko ഒരുങ്ങുന്നത്. നിങ്ങളുടെ സ്ഥലം കണ്ടെത്തൂ.',
+    kerala: 'Kerikko കേരളം, ജില്ല തിരിച്ച്',
+    india: 'Kerikko ഇന്ത്യ, സംസ്ഥാനം തിരിച്ച്',
   },
   faq: {
-    title: 'അറിഞ്ഞിരിക്കാൻ',
-    more: 'യാത്ര പങ്കിടുന്നത് എങ്ങനെ?',
+    title: 'Kerikko Carpooling വിവരങ്ങൾ',
+    more: 'Kerikko Carpooling എങ്ങനെ?',
     questions: [
       {
         question: 'എന്താണ് Kerikko?',
         answer:
-          'കേരളത്തിനും ഇന്ത്യ മുഴുവനുമായി ഒരുങ്ങുന്ന ഒരു Ride Sharing App ആണ് Kerikko. വണ്ടിയിൽ ഒഴിഞ്ഞ സീറ്റുള്ളവരെയും അതേ വഴിക്ക് പോകേണ്ടവരെയും ഇത് ബന്ധിപ്പിക്കുന്നു. യാത്രയും ചെലവും പങ്കിടാം.',
+          'കേരളത്തിനും ഇന്ത്യ മുഴുവനുമായി ഒരുങ്ങുന്ന ഒരു Carpooling & Ride Sharing App ആണ് Kerikko. വണ്ടിയിൽ ഒഴിഞ്ഞ സീറ്റുള്ളവരെയും അതേ വഴിക്ക് പോകേണ്ടവരെയും ഇത് ബന്ധിപ്പിക്കുന്നു. യാത്രയും ചെലവും പങ്കിടാം.',
       },
       {
         question: 'Kerikko എപ്പോൾ തുടങ്ങും?',
@@ -188,7 +190,9 @@ const ml: HomeText = {
       },
     ],
   },
-  autoAlt: 'യാത്രക്കാരുള്ള ഒരു ഓട്ടോറിക്ഷ',
+  autoAlt: 'യാത്രക്കാരുള്ള ഒരു Kerikko ഓട്ടോറിക്ഷ',
+  girlAlt: 'Kerikko യാത്രയ്ക്കായി കാത്തുനിൽക്കുന്ന യാത്രക്കാരി',
+  bikeAlt: 'Kerikko റൈഡ് ഷെയറിംഗിനായി ബൈക്കിൽ പോകുന്നയാൾ',
 };
 
 export const home: Record<Lang, HomeText> = { en, ml };

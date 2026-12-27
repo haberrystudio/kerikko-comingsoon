@@ -1,19 +1,21 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import { guideQuestions } from '@/content/guide';
 import { home } from '@/content/home';
 import { guidePage } from '@/content/pages';
-import type { Lang } from '@/lib/i18n';
+import { pathFor, type Lang } from '@/lib/i18n';
 import { SubPage } from './SubPage';
 
 export function GuidePage({ lang }: { lang: Lang }) {
+  const text = guidePage[lang];
   const questions = guideQuestions[lang];
   const photos = home[lang].how.steps.slice(1);
   return (
     <SubPage
       page="guide"
       lang={lang}
-      text={guidePage[lang]}
-      vehicle={{ src: '/img/car.webp', width: 520, height: 338 }}
+      text={text}
+      vehicle={{ src: '/img/car.webp', width: 520, height: 338, alt: text.vehicleAlt }}
       questions={questions}
     >
       <div className="wrap qa">
@@ -24,6 +26,14 @@ export function GuidePage({ lang }: { lang: Lang }) {
               <p>{answer}</p>
             </section>
           ))}
+          <ul className="chips">
+            <li>
+              <Link href={pathFor('kerala', lang)}>{text.keralaLink}</Link>
+            </li>
+            <li>
+              <Link href={pathFor('india', lang)}>{text.indiaLink}</Link>
+            </li>
+          </ul>
         </div>
         <div className="pics">
           {photos.map(({ image, alt }) => (

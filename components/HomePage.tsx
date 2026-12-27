@@ -50,8 +50,22 @@ export function HomePage({ lang }: { lang: Lang }) {
                   loading="eager"
                   fetchPriority="high"
                 />
-                <Image className="s-girl" src="/img/girl.webp" width={240} height={784} alt="" loading="eager" />
-                <Image className="s-bike" src="/img/bike.webp" width={520} height={528} alt="" loading="eager" />
+                <Image
+                  className="s-girl"
+                  src="/img/girl.webp"
+                  width={240}
+                  height={784}
+                  alt={text.girlAlt}
+                  loading="eager"
+                />
+                <Image
+                  className="s-bike"
+                  src="/img/bike.webp"
+                  width={520}
+                  height={528}
+                  alt={text.bikeAlt}
+                  loading="eager"
+                />
               </div>
             </div>
             <WaitlistTicket lang={lang} text={text.ticket} />
@@ -60,7 +74,7 @@ export function HomePage({ lang }: { lang: Lang }) {
             <h2>{text.anyVehicle}</h2>
             <div className="lane" aria-hidden="true">
               {TRAFFIC.map((vehicle, index) => (
-                <Image key={index} {...vehicle} alt="" loading="eager" />
+                <Image key={index} {...vehicle} alt="" loading="lazy" decoding="async" />
               ))}
             </div>
             <div className="roadline" />

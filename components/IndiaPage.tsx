@@ -11,7 +11,12 @@ import { DistanceNote, Trips } from './Trips';
 export function IndiaPage({ lang }: { lang: Lang }) {
   const text = indiaPage[lang];
   return (
-    <SubPage page="india" lang={lang} text={text} vehicle={{ src: '/img/van.webp', width: 520, height: 378 }}>
+    <SubPage
+      page="india"
+      lang={lang}
+      text={text}
+      vehicle={{ src: '/img/van.webp', width: 520, height: 378, alt: text.vehicleAlt }}
+    >
       <section className="wrap sec">
         <h2>{text.find}</h2>
         <Chips places={regions.flatMap((region) => region.states)} lang={lang} />
@@ -21,6 +26,14 @@ export function IndiaPage({ lang }: { lang: Lang }) {
         <p>{text.routesText}</p>
         <Trips routes={indiaRoutes} lang={lang} />
         <DistanceNote lang={lang} />
+        <ul className="chips">
+          <li>
+            <Link href={pathFor('kerala', lang)}>{text.keralaLink}</Link>
+          </li>
+          <li>
+            <Link href={pathFor('guide', lang)}>{text.guideLink}</Link>
+          </li>
+        </ul>
       </section>
       <section className="wrap sec last">
         <h2>{text.all}</h2>

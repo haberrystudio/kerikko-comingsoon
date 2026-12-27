@@ -1,7 +1,8 @@
+import Link from 'next/link';
 import { districts, type District } from '@/content/kerala';
 import { common, keralaPage } from '@/content/pages';
 import { keralaRoutes, nearbyRoutes } from '@/content/routes';
-import { listNames, type Lang } from '@/lib/i18n';
+import { listNames, pathFor, type Lang } from '@/lib/i18n';
 import { Chips } from './Chips';
 import { SubPage } from './SubPage';
 import { DistanceNote, Trips } from './Trips';
@@ -43,7 +44,12 @@ function DistrictCard({ district, lang }: { district: District; lang: Lang }) {
 export function KeralaPage({ lang }: { lang: Lang }) {
   const text = keralaPage[lang];
   return (
-    <SubPage page="kerala" lang={lang} text={text} vehicle={{ src: '/img/auto.webp', width: 856, height: 774 }}>
+    <SubPage
+      page="kerala"
+      lang={lang}
+      text={text}
+      vehicle={{ src: '/img/auto.webp', width: 856, height: 774, alt: text.vehicleAlt }}
+    >
       <section className="wrap sec">
         <h2>{text.find}</h2>
         <Chips places={districts} lang={lang} />
@@ -57,6 +63,14 @@ export function KeralaPage({ lang }: { lang: Lang }) {
         <h2>{text.nearbyRoutes}</h2>
         <Trips routes={nearbyRoutes} lang={lang} />
         <DistanceNote lang={lang} />
+        <ul className="chips">
+          <li>
+            <Link href={pathFor('india', lang)}>{text.indiaLink}</Link>
+          </li>
+          <li>
+            <Link href={pathFor('guide', lang)}>{text.guideLink}</Link>
+          </li>
+        </ul>
       </section>
       <section className="wrap sec last">
         <h2>{text.all}</h2>

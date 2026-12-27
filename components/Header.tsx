@@ -9,7 +9,7 @@ export function Header({ page = 'home', lang }: { page?: PageKey; lang: Lang }) 
   return (
     <header className="wrap">
       <Link href={pathFor('home', lang)}>
-        <Image src="/img/logo.svg" alt="Kerikko" width={945} height={256} loading="eager" />
+        <Image src="/img/logo.svg" alt="Kerikko carpooling and ride sharing" width={945} height={256} loading="eager" />
       </Link>
       <nav className="top" aria-label={text.label}>
         {(['kerala', 'india', 'guide'] as const).map((key) => (

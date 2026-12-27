@@ -13,7 +13,7 @@ type Props = {
   page: Exclude<PageKey, 'home'>;
   lang: Lang;
   text: { headline: string[]; lead: string };
-  vehicle: { src: string; width: number; height: number };
+  vehicle: { src: string; width: number; height: number; alt: string };
   questions?: Question[];
   children: React.ReactNode;
 };
@@ -43,7 +43,14 @@ export function SubPage({ page, lang, text, vehicle, questions, children }: Prop
           </div>
           <div className="ride">
             <div className="check" />
-            <Image {...vehicle} alt="" loading="eager" fetchPriority="high" />
+            <Image
+              src={vehicle.src}
+              width={vehicle.width}
+              height={vehicle.height}
+              alt={vehicle.alt}
+              loading="eager"
+              fetchPriority="high"
+            />
           </div>
         </div>
         {children}

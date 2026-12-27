@@ -45,7 +45,13 @@ export default function NotFound() {
               </div>
               <div className="ride">
                 <div className="check" />
-                <Image src="/img/bike.webp" width={520} height={528} alt="" loading="eager" />
+                <Image
+                  src="/img/bike.webp"
+                  width={520}
+                  height={528}
+                  alt="Kerikko motorcycle illustration"
+                  loading="eager"
+                />
               </div>
             </div>
           </main>

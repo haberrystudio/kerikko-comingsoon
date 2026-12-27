@@ -5,9 +5,9 @@ export type Question = { question: string; answer: string };
 export const guideQuestions: Record<Lang, Question[]> = {
   en: [
     {
-      question: 'What is ride sharing?',
+      question: 'What is Kerikko carpooling and ride sharing?',
       answer:
-        'Ride sharing means travelling with someone who is already going your way. The driver offers empty seats, passengers book them, and everyone shares the cost of the trip. When the vehicle is a car, it is also called carpooling.',
+        'Kerikko carpooling and ride sharing means travelling with someone who is already going your way. The driver offers empty seats, passengers book them, and everyone shares the cost of the trip — whether in a car (car pooling), auto, van, or bike.',
     },
     {
       question: 'How is ride sharing different from a taxi?',
@@ -35,8 +35,8 @@ export const guideQuestions: Record<Lang, Question[]> = {
         'The person driving sets a price for each seat. Here is a simple example: if fuel and tolls come to ₹1,200 and four people travel, an equal share is ₹300 each. This is only an example, not a Kerikko price.',
     },
     {
-      question: 'Which vehicles can be shared?',
-      answer: 'Any vehicle with a seat to spare: cars, autos, vans, bikes and more.',
+      question: 'Which vehicles can be shared on Kerikko?',
+      answer: 'Any vehicle with a seat to spare: cars for carpooling, plus autos, vans, bikes and more.',
     },
     {
       question: 'How can I stay safe on a shared ride?',
@@ -47,9 +47,9 @@ export const guideQuestions: Record<Lang, Question[]> = {
   ],
   ml: [
     {
-      question: 'എന്താണ് Ride Sharing?',
+      question: 'എന്താണ് Kerikko Carpooling & Ride Sharing?',
       answer:
-        'നിങ്ങളുടെ അതേ വഴിക്ക് പോകുന്ന ഒരാളോടൊപ്പം യാത്ര ചെയ്യുന്നതാണ് Ride Sharing. വണ്ടി ഓടിക്കുന്നയാൾ ഒഴിഞ്ഞ സീറ്റുകൾ നൽകുന്നു, യാത്രക്കാർ അത് ബുക്ക് ചെയ്യുന്നു, യാത്രാചെലവ് എല്ലാവരും പങ്കിടുന്നു. കാറിലാണെങ്കിൽ ഇതിനെ Carpooling എന്നും പറയും.',
+        'നിങ്ങളുടെ അതേ വഴിക്ക് പോകുന്ന ഒരാളോടൊപ്പം യാത്ര ചെയ്യുന്നതാണ് Kerikko Carpooling & Ride Sharing. വണ്ടി ഓടിക്കുന്നയാൾ ഒഴിഞ്ഞ സീറ്റുകൾ നൽകുന്നു, യാത്രക്കാർ അത് ബുക്ക് ചെയ്യുന്നു, യാത്രാചെലവ് എല്ലാവരും പങ്കിടുന്നു.',
     },
     {
       question: 'ടാക്സിയിൽ നിന്ന് ഇതെങ്ങനെ വ്യത്യസ്തമാണ്?',
@@ -76,7 +76,10 @@ export const guideQuestions: Record<Lang, Question[]> = {
       answer:
         'വണ്ടി ഓടിക്കുന്നയാൾ ഓരോ സീറ്റിനും തുക നിശ്ചയിക്കും. ഒരു ഉദാഹരണം: ഇന്ധനവും ടോളും ചേർന്ന് ₹1,200 ആകുകയും നാലുപേർ യാത്ര ചെയ്യുകയും ചെയ്താൽ, തുല്യമായി പങ്കിട്ടാൽ ഒരാൾക്ക് ₹300. ഇത് ഉദാഹരണം മാത്രമാണ്, Kerikko-യുടെ നിരക്കല്ല.',
     },
-    { question: 'ഏതൊക്കെ വണ്ടികൾ പങ്കിടാം?', answer: 'ഒഴിവുള്ള സീറ്റുള്ള ഏത് വണ്ടിയും: കാർ, ഓട്ടോ, വാൻ, ബൈക്ക് തുടങ്ങിയവ.' },
+    {
+      question: 'ഏതൊക്കെ വണ്ടികൾ Kerikko-യിൽ പങ്കിടാം?',
+      answer: 'ഒഴിവുള്ള സീറ്റുള്ള ഏത് വണ്ടിയും: കാർപൂളിംഗിന് കാറുകൾ, കൂടാതെ ഓട്ടോ, വാൻ, ബൈക്ക് തുടങ്ങിയവ.',
+    },
     {
       question: 'പങ്കിട്ട യാത്രയിൽ എങ്ങനെ സുരക്ഷിതരാകാം?',
       answer:
