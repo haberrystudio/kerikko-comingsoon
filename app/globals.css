@@ -1132,6 +1132,11 @@ footer .btn {
   margin: 0;
   min-width: 240px;
 }
+footer .social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 22px;
+}
 footer a.ig {
   display: inline-flex;
   min-height: 44px;

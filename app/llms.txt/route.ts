@@ -3,7 +3,7 @@ import { guideQuestions } from '@/content/guide';
 import { home } from '@/content/home';
 import { nav } from '@/content/pages';
 import { PAGE_KEYS } from '@/lib/i18n';
-import { INSTAGRAM, pageText, urlFor } from '@/lib/seo';
+import { INSTAGRAM, LINKEDIN, pageText, urlFor } from '@/lib/seo';
 
 export const dynamic = 'force-static';
 
@@ -24,6 +24,7 @@ export function GET() {
 - Vehicles: cars (carpooling), auto-rickshaws, vans, bikes and any vehicle with a seat to spare
 - Languages: English and Malayalam
 - Instagram: ${INSTAGRAM}
+- LinkedIn: ${LINKEDIN}
 
 ## Pages
 

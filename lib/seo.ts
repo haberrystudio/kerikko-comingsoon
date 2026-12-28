@@ -7,6 +7,7 @@ import { pathFor, type Lang, type PageKey } from './i18n';
 // The one official address search engines should list.
 export const SITE = (process.env.SITE_URL ?? 'https://kerikko.com').replace(/\/+$/, '');
 export const INSTAGRAM = 'https://www.instagram.com/kerikko.app/';
+export const LINKEDIN = 'https://www.linkedin.com/company/kerikko';
 
 export const urlFor = (page: PageKey, lang: Lang) => SITE + pathFor(page, lang).replace(/^\/$/, '');
 
@@ -72,7 +73,7 @@ export function structuredData(page: PageKey, lang: Lang, questions?: Question[]
       logo: { '@type': 'ImageObject', url: `${SITE}/img/share.jpg`, width: 1200, height: 630 },
       description: home.en.faq.questions[0].answer,
       areaServed: { '@type': 'Country', name: 'India' },
-      sameAs: [INSTAGRAM],
+      sameAs: [INSTAGRAM, LINKEDIN],
     },
     {
       '@type': 'WebSite',
