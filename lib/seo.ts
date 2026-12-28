@@ -41,6 +41,7 @@ export function pageMetadata(page: PageKey, lang: Lang): Metadata {
     icons: { icon: { url: '/favicon.svg', type: 'image/svg+xml' } },
     robots: { index: true, follow: true, 'max-image-preview': 'large' },
     alternates: { canonical: url, languages: languageUrls(page) },
+    other: { 'business-profile-verification': 'i5woe9X4bpkTq6r1rn0rOTqxO2IlIbJxo1EvQ1VBDHU' },
     openGraph: {
       type: 'website',
       siteName: 'Kerikko',
