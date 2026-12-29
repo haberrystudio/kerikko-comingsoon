@@ -5,12 +5,14 @@ import { regions } from '@/content/india';
 import { districts } from '@/content/kerala';
 import { pathFor, type Lang } from '@/lib/i18n';
 import { Chips } from './Chips';
+import { CoffeeLink } from './CoffeeLink';
 import { DemandGraph } from './DemandGraph';
 import { Footer } from './Footer';
 import { Header } from './Header';
 import { PaperTitle } from './PaperTitle';
 import { StructuredData } from './StructuredData';
 import { WaitlistTicket } from './WaitlistTicket';
+import { WhatsAppLink } from './WhatsAppLink';
 
 const VEHICLES = [
   { src: '/img/van.webp', width: 520, height: 378 },
@@ -81,6 +83,15 @@ export function HomePage({ lang }: { lang: Lang }) {
             <div className="roadline" />
           </section>
           <DemandGraph lang={lang} />
+          <section className="community">
+            <div className="wrap">
+              <div>
+                <h2>{text.community.title}</h2>
+                <p>{text.community.text}</p>
+              </div>
+              <WhatsAppLink lang={lang} />
+            </div>
+          </section>
           <section className="how">
             <div className="wrap">
               <h2>{text.how.title}</h2>
@@ -131,6 +142,15 @@ export function HomePage({ lang }: { lang: Lang }) {
               </div>
             </section>
           </div>
+          <section className="community support">
+            <div className="wrap">
+              <div>
+                <h2>{text.support.title}</h2>
+                <p>{text.support.text}</p>
+              </div>
+              <CoffeeLink lang={lang} />
+            </div>
+          </section>
         </main>
       </div>
       <Footer lang={lang}>

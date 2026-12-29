@@ -2,7 +2,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { nav } from '@/content/pages';
 import { PAGE_KEYS, pathFor, type Lang } from '@/lib/i18n';
-import { INSTAGRAM, LINKEDIN } from '@/lib/seo';
+import { COFFEE, INSTAGRAM, LINKEDIN, WHATSAPP } from '@/lib/seo';
+import { WHATSAPP_LABEL } from './WhatsAppLink';
 
 export function Footer({ lang, children }: { lang: Lang; children?: React.ReactNode }) {
   return (
@@ -16,6 +17,12 @@ export function Footer({ lang, children }: { lang: Lang; children?: React.ReactN
             </a>
             <a className="ig" href={LINKEDIN} rel="noopener">
               LinkedIn: Kerikko
+            </a>
+            <a className="ig" href={WHATSAPP} target="_blank" rel="noopener">
+              {WHATSAPP_LABEL[lang]}
+            </a>
+            <a className="ig" href={COFFEE} target="_blank" rel="noopener">
+              Buy Me a Coffee: Kerikko
             </a>
           </div>
           <nav className="foot" aria-label="Kerikko">

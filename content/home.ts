@@ -23,6 +23,7 @@ const en = {
     saveError: "That didn't go through. Check your internet connection and try again.",
     joined: "You're on the list",
     joinedText: 'We will message you when Kerikko launches.',
+    community: 'Get launch news in our WhatsApp community.',
     share: 'Tell a friend',
     copied: 'Link copied',
     shareText: 'Kerikko is a new ride sharing app coming to India. Join the waitlist:',
@@ -31,6 +32,14 @@ const en = {
     noPlaces: 'No suggestions. You can type any place.',
     placeCount: '{n} suggestions',
     noScript: 'This form needs JavaScript. You can also message us on Instagram, @kerikko.app.',
+  },
+  community: {
+    title: 'Join the Kerikko community',
+    text: 'Get launch news on WhatsApp, along with others waiting for Kerikko.',
+  },
+  support: {
+    title: 'Like the idea?',
+    text: 'We are still building Kerikko. You can support the work with a coffee.',
   },
   anyVehicle: 'Any vehicle, Kerikko vibe',
   how: {
@@ -125,6 +134,7 @@ const ml: HomeText = {
     saveError: 'ചേർക്കാനായില്ല. ഇന്റർനെറ്റ് പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കൂ.',
     joined: 'നിങ്ങൾ ലിസ്റ്റിലുണ്ട്',
     joinedText: 'Kerikko തുടങ്ങുമ്പോൾ ഞങ്ങൾ അറിയിക്കാം.',
+    community: 'പുതിയ വിവരങ്ങൾ ആദ്യം അറിയാൻ ഞങ്ങളുടെ WhatsApp കമ്മ്യൂണിറ്റിയിൽ ചേരൂ.',
     share: 'കൂട്ടുകാരോട് പറയൂ',
     copied: 'ലിങ്ക് കോപ്പി ചെയ്തു',
     shareText: 'ഇന്ത്യയ്ക്കായി പുതിയൊരു Ride Sharing App, Kerikko വരുന്നു. വെയ്റ്റ്\u200cലിസ്റ്റിൽ ചേരൂ:',
@@ -133,6 +143,14 @@ const ml: HomeText = {
     noPlaces: 'നിർദ്ദേശങ്ങളില്ല. ഏത് സ്ഥലവും ടൈപ്പ് ചെയ്യാം.',
     placeCount: '{n} നിർദ്ദേശങ്ങൾ',
     noScript: 'ഈ ഫോമിന് JavaScript വേണം. Instagram-ൽ @kerikko.app എന്ന അക്കൗണ്ടിലേക്ക് സന്ദേശം അയച്ചും ചേരാം.',
+  },
+  community: {
+    title: 'Kerikko കമ്മ്യൂണിറ്റിയിലേക്ക് പോരൂ',
+    text: 'Kerikko കാത്തിരിക്കുന്നവരോടൊപ്പം, പുതിയ വിവരങ്ങൾ WhatsApp-ൽ അറിയാം.',
+  },
+  support: {
+    title: 'ഈ ഐഡിയ ഇഷ്ടമായോ?',
+    text: 'Kerikko ഒരുക്കുന്ന തിരക്കിലാണ് ഞങ്ങൾ. ഒരു കാപ്പി വാങ്ങിത്തന്ന് കൂടെ നിൽക്കാം.',
   },
   anyVehicle: 'ഏത് വണ്ടിയും, Kerikko വൈബ്!',
   how: {

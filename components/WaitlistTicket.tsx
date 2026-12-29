@@ -7,6 +7,7 @@ import type { Lang } from '@/lib/i18n';
 import { contactOf, ROLES } from '@/lib/signup';
 import { RouteFields } from './RouteFields';
 import { ShareButton } from './ShareButton';
+import { WhatsAppLink } from './WhatsAppLink';
 
 type Problem = 'contactError' | 'saveError' | null;
 
@@ -72,6 +73,8 @@ export function WaitlistTicket({ lang, text }: { lang: Lang; text: HomeText['tic
           <div className="stamp d">{text.joined}</div>
           {joined.trip && <p className="trip d">{joined.trip}</p>}
           <p>{text.joinedText}</p>
+          <p>{text.community}</p>
+          <WhatsAppLink lang={lang} />
           <ShareButton text={text} />
         </div>
       ) : (
