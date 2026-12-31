@@ -1,16 +1,23 @@
 import Image from 'next/image';
 import { demandText } from '@/content/demand';
-import { placeNames, type Count } from '@/lib/demand';
+import { mapHeight, stateShapes } from '@/content/india-map';
+import { placeNames, stateNames, stateOf, type Count } from '@/lib/demand';
 import type { Lang } from '@/lib/i18n';
 import { getDemand } from '@/lib/live-demand';
 
-function Bars({ counts, lang, className, label }: { counts: Count[]; lang: Lang; className: string; label: string }) {
+type Side = { counts: Count[]; lang: Lang; className: string; label: string };
+
+const number = (count: number) => count.toLocaleString('en-IN');
+
+function Bars({ counts, lang, className, label }: Side) {
   const most = Math.max(1, ...counts.map(({ count }) => count));
   return (
     <ol className={`bars ${className}`} aria-label={label}>
       {counts.map(({ id, count }, index) => (
         <li key={id} style={{ '--share': count / most } as React.CSSProperties}>
-          <span className="place">{placeNames[id][lang]}</span>
+          <span className="place">
+            {placeNames[id][lang]} <small>{stateNames[stateOf(id)][lang]}</small>
+          </span>
           <span className="track">
             <span className="bar" />
             {index === 0 && (
@@ -18,7 +25,7 @@ function Bars({ counts, lang, className, label }: { counts: Count[]; lang: Lang;
                 <Image src="/img/car.webp" width={520} height={338} alt="" />
               </span>
             )}
-            <b>{count}</b>
+            <b>{number(count)}</b>
           </span>
         </li>
       ))}
@@ -26,11 +33,37 @@ function Bars({ counts, lang, className, label }: { counts: Count[]; lang: Lang;
   );
 }
 
-/** Which places the waitlist comes from. Works without JavaScript: the two views are switched by plain radio buttons. */
+// Kerala has many times more sign-ups than the rest, so the shades go up in big steps.
+const STEPS = [3, 30, 100, 300, 1000];
+const shade = (count: number) => STEPS.filter((step) => count >= step).length;
+
+/** The map itself is a picture for sighted visitors. The list under it says the same in words and numbers. */
+function StateMap({ counts, lang, className, label }: Side) {
+  const levels = Object.fromEntries(counts.map(({ id, count }) => [id, shade(count)]));
+  return (
+    <div className={`states ${className}`}>
+      <svg viewBox={`-6 -6 1012 ${mapHeight + 12}`} aria-hidden="true">
+        {Object.entries(stateShapes).map(([id, shape]) => (
+          <path key={id} d={shape} className={levels[id] ? `s${levels[id]}` : undefined} />
+        ))}
+      </svg>
+      <ol aria-label={label}>
+        {counts.map(({ id, count }) => (
+          <li key={id}>
+            <i className={`s${shade(count)}`} />
+            {stateNames[id][lang]} <b>{number(count)}</b>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+/** Where in India the waitlist comes from. Works without JavaScript: the two views are switched by plain radio buttons. */
 export async function DemandGraph({ lang }: { lang: Lang }) {
   const text = demandText[lang];
   const demand = await getDemand();
-  const fill = (template: string, count: number) => template.replace('{n}', count.toLocaleString('en-IN'));
+  const fill = (template: string, count: number) => template.replace('{n}', number(count));
   const date = new Date(demand.updated).toLocaleDateString(`${lang}-IN`, {
     timeZone: 'Asia/Kolkata',
     day: 'numeric',
@@ -55,17 +88,47 @@ export async function DemandGraph({ lang }: { lang: Lang }) {
               </label>
             </div>
           </fieldset>
-          <Bars counts={demand.from} lang={lang} className="from" label={`${text.chart}: ${text.from}`} />
-          <Bars counts={demand.to} lang={lang} className="to" label={`${text.chart}: ${text.to}`} />
+          <div className="plots">
+            <div>
+              <StateMap counts={demand.fromStates} lang={lang} className="from" label={`${text.map}. ${text.from}`} />
+              <StateMap counts={demand.toStates} lang={lang} className="to" label={`${text.map}. ${text.to}`} />
+              <p className="scale" aria-hidden="true">
+                {text.few}
+                {STEPS.map((step, index) => (
+                  <i key={step} className={`s${index + 1}`} />
+                ))}
+                {text.many}
+              </p>
+              <p className="invite">
+                {text.invite} <a href="#join">{text.inviteLink}</a>
+              </p>
+            </div>
+            <div>
+              <h3>{text.top}</h3>
+              <p className="rule">{text.topText}</p>
+              <Bars counts={demand.from} lang={lang} className="from" label={`${text.top}: ${text.from}`} />
+              <Bars counts={demand.to} lang={lang} className="to" label={`${text.top}: ${text.to}`} />
+            </div>
+          </div>
         </div>
         <div className="side">
           <p className="count">
-            <strong className="d">{demand.total.toLocaleString('en-IN')}</strong> {text.total}
+            <strong className="d">{number(demand.total)}</strong> {text.total}
           </p>
           <ul className="split">
             <li>{fill(text.riders, demand.riders)}</li>
             <li>{fill(text.drivers, demand.drivers)}</li>
           </ul>
+          <a className="btn" href="#join">
+            {text.add}
+          </a>
+          <p className="fine">
+            {text.note} {text.updated.replace('{date}', date)} {text.credit}:{' '}
+            <a href="https://projects.datameet.org/maps/">DataMeet India</a>,{' '}
+            <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+          </p>
+        </div>
+        <div className="side">
           <h3>{text.routes}</h3>
           <p>{text.routesText}</p>
           <ol className="busy">
@@ -85,12 +148,6 @@ export async function DemandGraph({ lang }: { lang: Lang }) {
               </li>
             ))}
           </ol>
-          <a className="btn" href="#join">
-            {text.add}
-          </a>
-          <p className="fine">
-            {text.note} {text.updated.replace('{date}', date)}
-          </p>
         </div>
       </div>
     </section>

@@ -870,16 +870,17 @@ fieldset {
 }
 .demand .wrap {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 56px;
   align-items: start;
 }
 .chart {
+  grid-column: 1 / -1;
   position: relative;
   background: #fffdf8;
   color: var(--navy);
   padding: 40px 34px 30px;
-  rotate: -0.6deg;
+  rotate: -0.4deg;
 }
 .chart:before {
   content: '';
@@ -903,6 +904,109 @@ fieldset {
   grid-template-columns: 1fr 1fr;
   max-width: 420px;
 }
+.plots {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+}
+.plots h3 {
+  font-size: 28px;
+}
+.plots .rule {
+  margin: 2px 0 18px;
+  font-size: 16px;
+  line-height: 1.45;
+}
+.states svg {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  margin: 0 auto;
+}
+.states path {
+  fill: #efe4cb;
+  stroke: #fffdf8;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.states path:not([class]) {
+  stroke: #c9b78f;
+  stroke-width: 2;
+}
+.s1 {
+  --shade: #fbd3a6;
+}
+.s2 {
+  --shade: #f6a96a;
+}
+.s3 {
+  --shade: #ea7a38;
+}
+.s4 {
+  --shade: #c44a12;
+}
+.s5 {
+  --shade: #7f2a06;
+}
+.states path[class] {
+  fill: var(--shade);
+}
+.states i,
+.scale i {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  background: var(--shade);
+}
+.states ol {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 20px;
+  margin: 18px 0 0;
+  padding: 0;
+  font-size: 17px;
+  line-height: 1.35;
+}
+.states li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.states b {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.scale {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  margin: 16px 0 0;
+  font-size: 15px;
+}
+.scale i {
+  width: 30px;
+  height: 12px;
+  border-radius: 0;
+}
+.scale i:first-of-type {
+  margin-left: 5px;
+}
+.scale i:last-of-type {
+  margin-right: 5px;
+}
+.invite {
+  margin: 14px 0 0;
+  text-align: center;
+}
+.invite a {
+  white-space: nowrap;
+}
 .bars {
   list-style: none;
   margin: 0;
@@ -916,7 +1020,7 @@ fieldset {
   grid-column: 1 / -1;
   grid-template-columns: subgrid;
   align-items: center;
-  min-height: 35px;
+  min-height: 45px;
   line-height: 1.25;
   border-radius: 6px;
 }
@@ -926,8 +1030,14 @@ fieldset {
 .bars .place {
   font-size: 17px;
 }
+.bars small {
+  display: block;
+  font-size: 14px;
+  line-height: 1.2;
+  color: #5d5a4e;
+}
 .bars li:first-child {
-  min-height: 58px;
+  min-height: 78px;
 }
 .track {
   --full: calc(100% - 50px);
@@ -1016,7 +1126,6 @@ fieldset {
 }
 .side h3 {
   font-size: 28px;
-  margin-top: 34px;
 }
 .side h3 + p {
   margin: 2px 0 0;
@@ -1054,6 +1163,12 @@ fieldset {
 }
 .busy li > span:last-child {
   flex: none;
+}
+.side .btn {
+  margin-top: 26px;
+}
+.side .fine a {
+  color: inherit;
 }
 .side .fine {
   font-size: 15px;
@@ -1626,6 +1741,10 @@ footer :focus-visible {
   .chart {
     padding: 34px 20px 22px;
   }
+  .plots {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
   .bars .place {
     font-size: 16px;
   }
@@ -1660,7 +1779,7 @@ footer :focus-visible {
   .bars {
     grid-template-columns: 1fr;
     gap: 9px;
-    margin-top: 40px;
+    margin-top: 44px;
   }
   .bars li,
   .bars li:first-child {
@@ -1672,6 +1791,10 @@ footer :focus-visible {
   }
   .bars li:first-child :is(.place, .bar, b) {
     translate: none;
+  }
+  .bars small {
+    display: inline;
+    margin-left: 4px;
   }
   .driver {
     bottom: calc(50% + 7px);

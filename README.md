@@ -25,12 +25,12 @@ Open http://localhost:4180. Local sign-ups are saved in `data/`, which is never 
 | `app/api/places`, `lib/towns.ts`            | Address suggestions                                                                                |
 | `lib/seo.ts`, `app/sitemap.ts`, `robots.ts` | Titles, language links, structured data, sitemap                                                   |
 | `sheet/Code.gs`                             | Google Apps Script that writes sign-ups to a Google Sheet                                          |
-| `lib/demand.ts`, `lib/live-demand.ts`        | The route graph: matches typed places to districts and counts them                                 |
+| `lib/demand.ts`, `lib/live-demand.ts`        | The route graph: matches typed places to states, districts and cities, and counts them                                 |
 | `scripts/export.mjs`                        | Saves the waitlist as a spreadsheet: `npm run export` (local) or `npm run export -- --live` (Blob) |
 
 ## The route graph
 
-The home page shows how many people start from and go to each district. The site asks `sheet/Code.gs` for totals at most every 10 minutes. The script never reads the contact column, and the page only ever shows our own place names and numbers, never what someone typed. Until the sheet runs a version of the script that has `doGet`, the graph shows the first count, saved in `content/demand.ts`. To count a new spelling, add it to `EXTRA` in `lib/demand.ts`.
+The home page shows where in India people start from and go to: a map shaded by state, and the top places (Kerala by district, other states by city, at most 4 from one state). A place or state appears from its third sign-up. The site asks `sheet/Code.gs` for totals at most every 10 minutes. The script never reads the contact column, and the page only ever shows our own place names and numbers, never what someone typed. Until the sheet runs a version of the script that has `doGet`, the graph shows the first count, saved in `content/demand.ts`. To count a new spelling, add it to `EXTRA` (Kerala) or `EXTRA_CITIES` in `lib/demand.ts`.
 
 After changing `sheet/Code.gs`: paste it into Apps Script, then Deploy > Manage deployments > Edit > New version. That keeps the same link. A new deployment would get a different one.
 
@@ -45,4 +45,4 @@ Every city is listed on the Kerala and India pages. Avoid adding one near-identi
 
 ## Credits
 
-Place data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), searched with [Photon](https://photon.komoot.io). Fonts are under the SIL Open Font License; see `public/fonts`.
+Place data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), searched with [Photon](https://photon.komoot.io). Map of India made from [States](https://projects.datameet.org/maps/) by DataMeet India, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), simplified. Fonts are under the SIL Open Font License; see `public/fonts`.
