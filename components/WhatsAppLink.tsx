@@ -2,13 +2,13 @@ import type { Lang } from '@/lib/i18n';
 import { WHATSAPP } from '@/lib/seo';
 
 export const WHATSAPP_LABEL: Record<Lang, string> = {
-  en: 'Join WhatsApp community',
-  ml: 'WhatsApp കമ്മ്യൂണിറ്റിയിൽ ചേരൂ',
+  en: 'Follow our WhatsApp channel',
+  ml: 'WhatsApp ചാനൽ ഫോളോ ചെയ്യൂ',
 };
 
 const BUTTON: Record<Lang, string> = {
-  en: 'Join on WhatsApp',
-  ml: 'WhatsApp-ൽ ചേരൂ',
+  en: 'Follow on WhatsApp',
+  ml: 'WhatsApp-ൽ ഫോളോ ചെയ്യൂ',
 };
 
 export function WhatsAppLink({ lang }: { lang: Lang }) {

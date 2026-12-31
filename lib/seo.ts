@@ -8,7 +8,7 @@ import { pathFor, type Lang, type PageKey } from './i18n';
 export const SITE = (process.env.SITE_URL ?? 'https://kerikko.com').replace(/\/+$/, '');
 export const INSTAGRAM = 'https://www.instagram.com/kerikko.app/';
 export const LINKEDIN = 'https://www.linkedin.com/company/kerikko';
-export const WHATSAPP = 'https://chat.whatsapp.com/EtjjhAT5ENx3NhdpJipdiv';
+export const WHATSAPP = 'https://whatsapp.com/channel/0029Vb9ahZ32UPBMG2irMN1u';
 export const COFFEE = 'https://buymeacoffee.com/kerikko';
 
 export const urlFor = (page: PageKey, lang: Lang) => SITE + pathFor(page, lang).replace(/^\/$/, '');

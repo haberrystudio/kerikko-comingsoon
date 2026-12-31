@@ -23,7 +23,7 @@ const en = {
     saveError: "That didn't go through. Check your internet connection and try again.",
     joined: "You're on the list",
     joinedText: 'We will message you when Kerikko launches.',
-    community: 'Get launch news in our WhatsApp community.',
+    community: 'Get launch news on our WhatsApp channel.',
     share: 'Tell a friend',
     copied: 'Link copied',
     shareText: 'Kerikko is a new ride sharing app coming to India. Join the waitlist:',
@@ -34,8 +34,8 @@ const en = {
     noScript: 'This form needs JavaScript. You can also message us on Instagram, @kerikko.app.',
   },
   community: {
-    title: 'Join the Kerikko community',
-    text: 'Get launch news on WhatsApp, along with others waiting for Kerikko.',
+    title: 'Follow the Kerikko channel',
+    text: 'Get launch news on WhatsApp as soon as we share it.',
   },
   support: {
     title: 'Like the idea?',
@@ -134,7 +134,7 @@ const ml: HomeText = {
     saveError: 'ചേർക്കാനായില്ല. ഇന്റർനെറ്റ് പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കൂ.',
     joined: 'നിങ്ങൾ ലിസ്റ്റിലുണ്ട്',
     joinedText: 'Kerikko തുടങ്ങുമ്പോൾ ഞങ്ങൾ അറിയിക്കാം.',
-    community: 'പുതിയ വിവരങ്ങൾ ആദ്യം അറിയാൻ ഞങ്ങളുടെ WhatsApp കമ്മ്യൂണിറ്റിയിൽ ചേരൂ.',
+    community: 'പുതിയ വിവരങ്ങൾ ആദ്യം അറിയാൻ ഞങ്ങളുടെ WhatsApp ചാനൽ ഫോളോ ചെയ്യൂ.',
     share: 'കൂട്ടുകാരോട് പറയൂ',
     copied: 'ലിങ്ക് കോപ്പി ചെയ്തു',
     shareText: 'ഇന്ത്യയ്ക്കായി പുതിയൊരു Ride Sharing App, Kerikko വരുന്നു. വെയ്റ്റ്\u200cലിസ്റ്റിൽ ചേരൂ:',
@@ -145,8 +145,8 @@ const ml: HomeText = {
     noScript: 'ഈ ഫോമിന് JavaScript വേണം. Instagram-ൽ @kerikko.app എന്ന അക്കൗണ്ടിലേക്ക് സന്ദേശം അയച്ചും ചേരാം.',
   },
   community: {
-    title: 'Kerikko കമ്മ്യൂണിറ്റിയിലേക്ക് പോരൂ',
-    text: 'Kerikko കാത്തിരിക്കുന്നവരോടൊപ്പം, പുതിയ വിവരങ്ങൾ WhatsApp-ൽ അറിയാം.',
+    title: 'Kerikko ചാനൽ ഫോളോ ചെയ്യൂ',
+    text: 'Kerikko-യുടെ പുതിയ വിവരങ്ങൾ WhatsApp-ൽ അപ്പപ്പോൾ അറിയാം.',
   },
   support: {
     title: 'ഈ ഐഡിയ ഇഷ്ടമായോ?',
